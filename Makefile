@@ -13,3 +13,8 @@ $(BUILD)/%: tests/%.cpp $(HEADERS)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
 sanitize:
 	$(MAKE) BUILD=build/sanitize CXXFLAGS="-std=c++17 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie" test
+demo: $(BUILD)/demo
+	$(BUILD)/demo
+$(BUILD)/demo: examples/demo.cpp $(HEADERS)
+	@mkdir -p $(BUILD)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
